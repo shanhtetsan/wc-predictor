@@ -55,8 +55,21 @@ def inject_global_css(mode: str = "light") -> None:
             button[data-baseweb="tab"] {{ font-size: 13px; font-weight: 500; color: var(--ink); }}
             div[data-baseweb="tab-highlight"] {{ background-color: var(--ink) !important; height: 2px !important; }}
             div[data-baseweb="tab-border"] {{ background-color: var(--line) !important; }}
-
+ 
             div[data-testid="stMetricValue"] {{ font-family: 'IBM Plex Mono', monospace; }}
+
+            /* Streamlit's own text (tab labels, widget labels like "Team A",
+               captions like "Pick any two teams...") is drawn by generic
+               internal containers that ignore our :root variables unless
+               forced -- otherwise it stays stuck at config.toml's static
+               textColor, which goes invisible against a dark background. */
+            [data-testid="stMarkdownContainer"] p,
+            [data-testid="stMarkdownContainer"] {{ color: var(--ink) !important; }}
+            [data-testid="stCaptionContainer"],
+            [data-testid="stCaptionContainer"] p {{ color: var(--ink-sub) !important; }}
+            [data-testid="stWidgetLabel"] p,
+            [data-testid="stWidgetLabel"] label {{ color: var(--ink) !important; }}
+            button[data-baseweb="tab"] p {{ color: inherit !important; }}
 
             .market-card {{ border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 8px; }}
             .market-eyebrow {{ font-size: 12px; color: var(--ink-sub); margin-bottom: 4px; }}
