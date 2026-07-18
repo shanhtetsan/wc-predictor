@@ -9,8 +9,13 @@ this is the only file that needs to change with it.
 import joblib
 import pandas as pd
 import streamlit as st
+from pathlib import Path
 
-ARTIFACT_PATH = "../artifacts/model.pkl"
+# Resolved relative to this file, not the process's working directory --
+# "../artifacts/model.pkl" broke on Streamlit Cloud because it launches
+# from the repo root, not from inside app/, so a relative path pointed
+# outside the repo entirely.
+ARTIFACT_PATH = Path(__file__).resolve().parent.parent / "artifacts" / "model.pkl"
 
 
 @st.cache_resource(show_spinner=False)
