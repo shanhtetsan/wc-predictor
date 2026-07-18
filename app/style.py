@@ -48,7 +48,7 @@ def inject_global_css(mode: str = "light") -> None:
 
             .stApp {{ background: var(--bg); }}
             html, body, [class*="css"] {{ font-family: 'Inter', sans-serif; color: var(--ink); }}
-            .block-container {{ max-width: 800px; padding-top: 2rem; }}
+            .block-container {{ max-width: 800px; padding-top: 4rem; }}
 
             .mono {{ font-family: 'IBM Plex Mono', monospace; }}
 
